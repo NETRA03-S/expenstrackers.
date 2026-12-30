@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f0e8">
+  <title>Spendly — Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Spendly home"><span class="brand-mark">S</span><span>spendly<span class="brand-dot">.</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+      <a class="nav-link" href="#transactions"><span>↗</span> Transactions</a>
+      <div class="sidebar-bottom">
+        <div class="mini-card"><span class="mini-icon">✦</span><strong>Small steps.</strong><p>Big money clarity.</p></div>
+        <div class="profile"><div class="avatar">N</div><div><strong>Netra Singh</strong><small>Personal account</small></div><span class="profile-more">•••</span></div>
+      </div>
+    </aside>
+
+    <section class="main-content" id="overview">
+      <header class="topbar">
+        <div><p class="eyebrow">YOUR MONEY, IN FOCUS</p><h1>Good morning, Netra <span class="wave">✳</span></h1><p class="subheading">A clearer view of where your money goes.</p></div>
+        <button class="primary-btn" id="open-form">＋ Add expense</button>
+      </header>
+
+      <section class="summary-grid" aria-label="Expense summary">
+        <article class="summary-card dark-card">
+          <div class="card-top"><span>Total spent this month</span><span class="round-icon">↗</span></div>
+          <div class="amount" id="month-total">₹0</div>
+          <div class="card-foot"><span class="status-dot"></span> Your monthly spending</div>
+          <div class="decor-ring"></div>
+        </article>
+        <article class="summary-card">
+          <div class="card-top"><span>All-time expenses</span><span class="soft-icon">◷</span></div>
+          <div class="amount" id="all-total">₹0</div>
+          <div class="card-foot muted">Across all recorded transactions</div>
+        </article>
+        <article class="summary-card accent-card">
+          <div class="card-top"><span>Transactions</span><span class="soft-icon">↗</span></div>
+          <div class="amount" id="expense-count">0</div>
+          <div class="card-foot">A little progress adds up.</div>
+          <span class="accent-spark">✳</span>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel transactions-panel" id="transactions">
+          <div class="panel-heading"><div><p class="eyebrow">THE LATEST</p><h2>Recent transactions</h2></div><span class="count-pill" id="visible-count">0 items</span></div>
+          <div class="toolbar"><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search expenses..." aria-label="Search expenses"></label><select id="category-filter" aria-label="Filter by category"><option value="all">All categories</option><option>Food</option><option>Travel</option><option>Shopping</option><option>Bills</option><option>Health</option><option>Other</option></select></div>
+          <div class="transaction-list" id="transaction-list"><div class="empty-state"><div class="empty-icon">✦</div><h3>Your story starts here.</h3><p>Add your first expense to see it appear here.</p></div></div>
+        </article>
+
+        <aside class="panel insight-panel">
+          <div class="panel-heading"><div><p class="eyebrow">MONTHLY SNAPSHOT</p><h2>Spending mix</h2></div><span class="chart-icon">◔</span></div>
+          <p class="insight-copy">See which categories are taking the biggest slice.</p>
+          <div class="donut-wrap"><div class="donut" id="category-donut"><div class="donut-center"><strong id="donut-total">₹0</strong><small>this month</small></div></div></div>
+          <div class="category-legend" id="category-legend"><p class="legend-empty">Your category breakdown will show here.</p></div>
+          <div class="tip-box"><span>✦</span><p><strong>Money tip</strong><br>Track the little spends too. They tell the bigger story.</p></div>
+        </aside>
+      </section>
+      <footer>Made with intention <span>✳</span> by Netra Singh</footer>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="form-title">
+      <div class="modal-heading"><div><p class="eyebrow">KEEP IT IN CHECK</p><h2 id="form-title">Add an expense</h2></div><button class="close-btn" id="close-form" aria-label="Close">×</button></div>
+      <form id="expense-form">
+        <label>What was it for?<input id="expense-title" name="title" maxlength="50" placeholder="e.g. Coffee with friends" required></label>
+        <div class="form-row"><label>Amount (₹)<input id="expense-amount" name="amount" type="number" min="0.01" step="0.01" placeholder="250" required></label><label>Date<input id="expense-date" name="date" type="date" required></label></div>
+        <label>Category<select id="expense-category" name="category"><option>Food</option><option>Travel</option><option>Shopping</option><option>Bills</option><option>Health</option><option>Other</option></select></label>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <button class="primary-btn submit-btn" type="submit" id="save-expense">Save expense <span>↗</span></button>
+      </form>
+    </section>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
