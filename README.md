@@ -1,82 +1,27 @@
-# Spendly — Netra's Expense Tracker
+# Finora — Personal Expense Tracker
 
-A clean, responsive expense tracker built with HTML, CSS and JavaScript. It includes add, edit and delete actions, monthly totals, category summaries, search, filters and browser storage.
-
-## Run locally
-
-1. Install [Node.js](https://nodejs.org/).
-2. Open this folder in VS Code.
-3. Run:
-
-```bash
-npm install
-npm run dev
-```
-
-4. Open the local URL shown in the terminal.
-
-## Run the tests
-
-```bash
-npm test
-npm run coverage
-```
-
-The coverage command creates an HTML report inside `coverage/`. The configured thresholds apply to the tested business-logic file `src/expense.js`.
+A responsive personal finance tracker made with HTML, CSS and vanilla JavaScript.
 
 ## Features
+- Dashboard with balance, income, expenses and monthly budget status
+- Add, edit and delete income and expense transactions
+- Category, date and payment method tracking
+- Search, filter and sort transactions
+- Monthly budget and category spending breakdown
+- Savings goals with progress tracking
+- Reports with income vs expense comparison
+- Export transactions as CSV and download a JSON backup
+- Dark mode, currency selection and browser-local data persistence
 
-- Add, edit and delete expenses.
-- Monthly and all-time totals.
-- Category-wise monthly spending chart.
-- Search by expense name and filter by category.
-- Saves expenses in browser localStorage.
-- Responsive layout for mobile and desktop.
-- Unit tests for the expense logic using Vitest.
+## Run locally
+Open `index.html` in a browser. No build tools or installation are required.
 
-## TDD workflow
+## Publish with GitHub Pages
+1. Upload `index.html`, `README.md` and `.nojekyll` to the repository's root (top level).
+2. In GitHub, open **Settings → Pages**.
+3. Under **Build and deployment**, select **Deploy from a branch**.
+4. Select branch `main` and folder `/ (root)`, then click **Save**.
+5. Wait for GitHub Pages to publish the site.
 
-For each feature, follow Red → Green → Refactor:
-
-1. **Red:** write a test for the expected behaviour and run `npm test`. It should fail.
-2. **Green:** write the smallest amount of code to make the test pass.
-3. **Refactor:** improve names or remove duplication while keeping tests green.
-4. Commit the working step:
-
-```bash
-git add .
-git commit -m "test: add expense validation tests"
-```
-
-Suggested commit sequence:
-
-```bash
-git commit -m "test: add expense validation tests"
-git commit -m "feat: add expense validation"
-git commit -m "feat: add create update and delete actions"
-git commit -m "feat: calculate monthly spending totals"
-git commit -m "feat: add category summary and filters"
-git commit -m "style: build responsive expense tracker UI"
-git commit -m "test: add expense logic coverage"
-```
-
-## Push to GitHub
-
-Create an empty repository on GitHub, then run:
-
-```bash
-git init
-git add .
-git commit -m "chore: initial expense tracker project"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/netra-expense-tracker.git
-git push -u origin main
-```
-
-Replace `YOUR-USERNAME` with your GitHub username.
-
-## Tech stack
-
-HTML · CSS · JavaScript · Vite · Vitest · localStorage
-
-Built by **Netra Singh**.
+## Note
+This is a front-end demo. Data is stored in the current browser using localStorage. It does not include real user authentication, server-side storage, cloud sync or encrypted financial records. Do not enter sensitive banking credentials.
